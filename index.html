@@ -5,20 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sua Empresa | Site modelo</title>
   <meta name="description" content="Modelo de site profissional para lojas, pequenas empresas e prestadores de serviço.">
+  <meta name="theme-color" content="#0b0d12">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
-  <!-- Os textos marcados com data-campo são preenchidos pelo script.js.
-       TROCAR: os dados ficam todos no objeto CONFIG, no topo do script.js. -->
+<body class="carregando">
+  <!-- COMO USAR (link personalizado):
+       ?tipo=barbearia|salao|restaurante|loja|clinica|oficina  (troca serviços, fotos e textos)
+       &empresa=Nome&cidade=Cidade&cor=c0392b&whats=5599999999999&tel=&email=&insta=&endereco=&slogan=
+       Todos os dados ficam no CONFIG, no topo do script.js. -->
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-wpp" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.4z"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></symbol>
     <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></symbol>
   </svg>
+
+  <!-- Abertura -->
+  <div class="abertura" id="abertura" aria-hidden="true">
+    <div class="abertura__marca"><span data-inicial>S</span></div>
+    <p class="abertura__nome" data-campo="empresa">Sua Empresa</p>
+    <div class="abertura__barra"><i></i></div>
+  </div>
+
+  <div class="progresso" id="progresso"></div>
+  <div class="brilho-mouse" id="brilhoMouse"></div>
 
   <!-- Cabeçalho -->
   <header class="header">
@@ -27,19 +41,17 @@
         <span class="logo__marca" aria-hidden="true" data-inicial>S</span>
         <span data-campo="empresa">Sua Empresa</span>
       </a>
-
       <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span><span></span>
+        <span></span><span></span>
       </button>
-
       <nav id="menu" class="nav" aria-label="Menu principal">
         <ul>
-          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#servicos" data-texto="menuServicos">Serviços</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#contato">Contato</a></li>
-          <li><a data-link="whatsapp" href="#" class="nav__cta">Pedir orçamento</a></li>
+          <li><a data-link="whatsapp" href="#" class="nav__cta ima" data-texto="cta">Pedir orçamento</a></li>
         </ul>
       </nav>
     </div>
@@ -48,55 +60,64 @@
   <main>
     <!-- Início -->
     <section id="inicio" class="hero">
+      <canvas id="particulas" aria-hidden="true"></canvas>
+      <div class="hero__luz" aria-hidden="true"></div>
       <div class="container hero__inner">
-        <div class="hero__texto revelar">
-          <p class="selo-topo"><span class="pulso" aria-hidden="true"></span><span>Atendendo <span data-campo="cidade">Sua Cidade</span> e região</span></p>
-          <h1 data-campo="slogan">Qualidade e confiança que fazem a diferença</h1>
-          <p class="hero__sub">Soluções sob medida para você, sua família ou sua empresa. Atendimento próximo, prazos cumpridos e orçamento sem compromisso.</p>
-          <div class="hero__acoes">
-            <a class="btn btn--primario" data-link="whatsapp" href="#"><svg class="btn__ic"><use href="#i-wpp"/></svg>Pedir orçamento</a>
-            <a class="btn btn--claro" href="#servicos">Ver serviços</a>
+        <div class="hero__texto">
+          <p class="selo-topo anima" data-ordem="1"><span class="pulso" aria-hidden="true"></span><span>Atendendo <span data-campo="cidade">Sua Cidade</span> e região</span></p>
+          <h1 class="hero__nome" id="heroNome" data-campo="empresa">Sua Empresa</h1>
+          <p class="hero__slogan anima" data-ordem="2" data-campo="slogan">Qualidade e confiança que fazem a diferença</p>
+          <div class="hero__acoes anima" data-ordem="3">
+            <a class="btn btn--primario ima" data-link="whatsapp" href="#"><svg class="btn__ic"><use href="#i-wpp"/></svg><span data-texto="cta">Pedir orçamento</span></a>
+            <a class="btn btn--vidro ima" href="#servicos"><span data-texto="verServicos">Ver serviços</span> ↓</a>
           </div>
-          <div class="hero__prova">
-            <div class="avatares" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="hero__prova anima" data-ordem="4">
+            <div class="avatares" aria-hidden="true"><i>A</i><i>C</i><i>J</i><i>+</i></div>
             <div>
               <div class="estrelas" aria-label="Nota 4,9 de 5"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></div>
               <p><strong>4,9</strong> de avaliação dos clientes</p>
             </div>
           </div>
         </div>
-        <div class="hero__visual revelar">
-          <img class="hero__img" src="https://picsum.photos/seed/hero-loja-2/760/900" width="760" height="900" alt="Foto de destaque da empresa" fetchpriority="high">
-          <div class="cartao-flutuante cartao-flutuante--1">
-            <span class="cartao-flutuante__ic">✓</span>
-            <div><strong>Orçamento grátis</strong><small>Resposta rápida no WhatsApp</small></div>
+        <div class="hero__visual anima" data-ordem="2">
+          <div class="arco">
+            <div class="arco__anel" aria-hidden="true"></div>
+            <div class="arco__foto"><img id="fotoHero" data-foto="hero" src="" alt="Foto de destaque da empresa" fetchpriority="high"></div>
           </div>
-          <div class="cartao-flutuante cartao-flutuante--2">
-            <strong>+10</strong><small>anos de<br>experiência</small>
+          <div class="flutua flutua--1">
+            <span class="flutua__ic">✓</span>
+            <div><strong data-texto="selo1">Orçamento grátis</strong><small data-texto="selo1sub">Resposta rápida no WhatsApp</small></div>
+          </div>
+          <div class="flutua flutua--2">
+            <strong><span data-contar="10">0</span></strong><small>anos de<br>experiência</small>
           </div>
         </div>
       </div>
+      <a href="#servicos" class="rolar" aria-label="Rolar para baixo"><span></span></a>
     </section>
 
+    <!-- Faixa com os serviços passando -->
+    <div class="faixa-corre" aria-hidden="true"><div class="faixa-corre__trilho" id="faixaCorre"></div></div>
+
     <!-- Diferenciais -->
-    <section class="faixa">
+    <section class="diferenciais-sec">
       <div class="container">
         <ul class="diferenciais">
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Atendimento rápido</strong><span>Resposta no mesmo dia</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><strong>Garantia</strong><span>Serviço com qualidade</span></div></li>
-          <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><strong>Pix e cartão</strong><span>Facilidade no pagamento</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Perto de você</strong><span><span data-campo="cidade">Sua Cidade</span> e região</span></div></li>
+          <li class="revelar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Atendimento rápido</strong><span>Resposta no mesmo dia</span></div></li>
+          <li class="revelar"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><strong>Qualidade garantida</strong><span>Cuidado em cada detalhe</span></div></li>
+          <li class="revelar"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><strong>Pix e cartão</strong><span>Facilidade no pagamento</span></div></li>
+          <li class="revelar"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Perto de você</strong><span><span data-campo="cidade">Sua Cidade</span> e região</span></div></li>
         </ul>
       </div>
     </section>
 
-    <!-- Serviços (cards gerados a partir de CONFIG.servicos) -->
+    <!-- Serviços -->
     <section id="servicos" class="secao">
       <div class="container">
         <header class="secao__topo revelar">
-          <p class="rotulo">Nossos serviços</p>
-          <h2>O que podemos fazer por você</h2>
-          <p>Escolha o serviço e peça seu orçamento direto pelo WhatsApp.</p>
+          <p class="rotulo" data-texto="rotuloServicos">Nossos serviços</p>
+          <h2 data-html="tituloServicos">O que podemos <em>fazer por você</em></h2>
+          <p>Escolha e peça direto pelo WhatsApp. Resposta rápida, sem compromisso.</p>
         </header>
         <div class="servicos" id="lista-servicos"></div>
       </div>
@@ -105,21 +126,16 @@
     <!-- Sobre -->
     <section id="sobre" class="secao secao--alt">
       <div class="container sobre">
-        <div class="sobre__fotos revelar">
-          <img class="sobre__foto1" src="https://picsum.photos/seed/sobre-loja-a/600/720" width="600" height="720" loading="lazy" alt="Foto da equipe ou do espaço da empresa">
-          <img class="sobre__foto2" src="https://picsum.photos/seed/sobre-loja-b/480/480" width="480" height="480" loading="lazy" alt="Foto de um trabalho realizado">
+        <div class="sobre__fotos revelar-lado">
+          <div class="sobre__moldura"><img class="paralaxe" data-foto="sobre" src="" loading="lazy" alt="Foto do espaço da empresa"></div>
+          <div class="sobre__selo"><span data-campo="cidade">Sua Cidade</span></div>
         </div>
-        <div class="revelar">
-          <p class="rotulo">Sobre nós</p>
-          <h2>Uma história feita de <span class="destaque">confiança</span></h2>
-          <p>A <strong data-campo="empresa">Sua Empresa</strong> nasceu em <span data-campo="cidade">Sua Cidade</span> com um propósito simples: oferecer um atendimento honesto, eficiente e de confiança. Aqui você conta a história do negócio, os valores e o que torna o seu trabalho especial.</p>
-          <ul class="checklist">
-            <li>Orçamento gratuito e sem compromisso</li>
-            <li>Atendimento rápido e personalizado</li>
-            <li>Cumprimento dos prazos combinados</li>
-            <li>Satisfação garantida</li>
-          </ul>
-          <ul class="numeros">
+        <div>
+          <p class="rotulo revelar">Sobre nós</p>
+          <h2 class="revelar">Uma história feita de <em>confiança</em></h2>
+          <p class="revelar" data-texto="sobre">A <strong data-campo="empresa">Sua Empresa</strong> nasceu com um propósito simples: oferecer um atendimento honesto, eficiente e de confiança.</p>
+          <ul class="checklist revelar" id="checklist"></ul>
+          <ul class="numeros revelar">
             <li><strong data-contar="10">0</strong><span>anos de experiência</span></li>
             <li><strong data-contar="500">0</strong><span>clientes atendidos</span></li>
             <li><strong data-contar="98" data-sufixo="%">0</strong><span>clientes satisfeitos</span></li>
@@ -133,54 +149,49 @@
       <div class="container">
         <header class="secao__topo secao__topo--centro revelar">
           <p class="rotulo">Como funciona</p>
-          <h2>Simples do começo ao fim</h2>
+          <h2>Simples do <em>começo ao fim</em></h2>
         </header>
-        <ol class="passos">
-          <li class="revelar"><b>1</b><h3>Fale com a gente</h3><p>Chame no WhatsApp e conte o que você precisa.</p></li>
-          <li class="revelar"><b>2</b><h3>Receba o orçamento</h3><p>Enviamos um orçamento claro, sem surpresas.</p></li>
-          <li class="revelar"><b>3</b><h3>Pronto!</h3><p>Fazemos o serviço no prazo combinado, com garantia.</p></li>
+        <ol class="passos" id="passos">
+          <li class="passos__linha" aria-hidden="true"><span id="linhaPassos"></span></li>
+          <li class="passo revelar"><b>1</b><h3>Fale com a gente</h3><p>Chame no WhatsApp e conte o que você precisa.</p></li>
+          <li class="passo revelar"><b>2</b><h3 data-texto="passo2">Receba o orçamento</h3><p data-texto="passo2txt">Enviamos um orçamento claro, sem surpresas.</p></li>
+          <li class="passo revelar"><b>3</b><h3>Pronto!</h3><p data-texto="passo3txt">Você é atendido no prazo combinado, com garantia.</p></li>
         </ol>
       </div>
     </section>
 
     <!-- Galeria -->
-    <!-- TROCAR: substituir as imagens de exemplo por fotos reais (e ajustar o alt) -->
     <section id="galeria" class="secao secao--alt">
       <div class="container">
         <header class="secao__topo revelar">
           <p class="rotulo">Galeria</p>
-          <h2>Alguns dos nossos trabalhos</h2>
+          <h2 data-html="tituloGaleria">Alguns dos nossos <em>trabalhos</em></h2>
         </header>
-        <div class="galeria revelar">
-          <img src="https://picsum.photos/seed/galeria-a1/800/800" width="800" height="800" loading="lazy" alt="Foto de trabalho realizado 1">
-          <img src="https://picsum.photos/seed/galeria-a2/600/600" width="600" height="600" loading="lazy" alt="Foto de trabalho realizado 2">
-          <img src="https://picsum.photos/seed/galeria-a3/600/600" width="600" height="600" loading="lazy" alt="Foto de trabalho realizado 3">
-          <img src="https://picsum.photos/seed/oficina-trabalho-4/600/600" width="600" height="600" loading="lazy" alt="Foto de trabalho realizado 4">
-          <img src="https://picsum.photos/seed/galeria-a5/600/600" width="600" height="600" loading="lazy" alt="Foto de trabalho realizado 5">
-          <img src="https://picsum.photos/seed/galeria-a6/600/600" width="600" height="600" loading="lazy" alt="Foto de trabalho realizado 6">
-        </div>
+        <div class="galeria" id="galeriaFotos"></div>
       </div>
     </section>
 
-    <!-- Depoimentos (gerados a partir de CONFIG.depoimentos) -->
-    <section id="depoimentos" class="secao">
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="secao depo-sec">
       <div class="container">
         <header class="secao__topo secao__topo--centro revelar">
           <p class="rotulo">Depoimentos</p>
-          <h2>O que nossos clientes dizem</h2>
+          <h2>O que nossos <em>clientes dizem</em></h2>
         </header>
-        <div class="depoimentos" id="lista-depoimentos"></div>
+        <div class="depoimentos revelar" id="lista-depoimentos"></div>
+        <div class="depo-pontos" id="depoPontos"></div>
       </div>
     </section>
 
     <!-- Chamada -->
     <section class="chamada">
+      <div class="chamada__brilho" aria-hidden="true"></div>
       <div class="container chamada__inner revelar">
         <div>
-          <h2>Pronto para começar?</h2>
-          <p>Peça seu orçamento agora. É rápido, grátis e sem compromisso.</p>
+          <h2>Pronto para <em>começar?</em></h2>
+          <p data-texto="chamada">Peça seu orçamento agora. É rápido, grátis e sem compromisso.</p>
         </div>
-        <a class="btn btn--branco" data-link="whatsapp" href="#"><svg class="btn__ic"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn--primario btn--grande ima" data-link="whatsapp" href="#"><svg class="btn__ic"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
       </div>
     </section>
 
@@ -189,12 +200,12 @@
       <div class="container duvidas">
         <header class="secao__topo revelar">
           <p class="rotulo">Dúvidas frequentes</p>
-          <h2>Perguntas comuns</h2>
+          <h2>Perguntas <em>comuns</em></h2>
         </header>
         <div class="revelar">
           <details>
-            <summary>O orçamento é grátis?</summary>
-            <p>Sim. Você chama no WhatsApp, conta o que precisa e recebe o orçamento sem compromisso.</p>
+            <summary data-texto="faq1">O orçamento é grátis?</summary>
+            <p data-texto="faq1r">Sim. Você chama no WhatsApp, conta o que precisa e recebe o orçamento sem compromisso.</p>
           </details>
           <details>
             <summary>Quais formas de pagamento vocês aceitam?</summary>
@@ -217,7 +228,7 @@
       <div class="container contato">
         <div class="revelar">
           <p class="rotulo">Contato</p>
-          <h2>Fale com a gente</h2>
+          <h2>Fale com a <em>gente</em></h2>
           <p class="contato__sub">Preencha o formulário e ele já chega pronto no nosso WhatsApp.</p>
           <ul class="contato__lista">
             <li><span>Telefone</span><a data-link="telefone" href="#">(00) 00000-0000</a></li>
@@ -231,7 +242,7 @@
         </div>
 
         <form id="form-orcamento" class="form revelar" novalidate>
-          <h3>Peça seu orçamento</h3>
+          <h3 data-texto="formTitulo">Peça seu orçamento</h3>
           <div class="field">
             <label for="nome">Nome *</label>
             <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2">
@@ -244,7 +255,7 @@
             <p class="field__error" aria-live="polite"></p>
           </div>
           <div class="field">
-            <label for="servico">Serviço desejado *</label>
+            <label for="servico" data-texto="formServico">Serviço desejado *</label>
             <select id="servico" name="servico" required>
               <option value="">Selecione</option>
             </select>
@@ -283,16 +294,16 @@
   </a>
 
   <!-- Faixa de demonstração: aponta para VOCÊ (quem vende o site).
-       Para entregar o site final ao cliente, apague este bloco ou use demo: false no CONFIG. -->
+       Para entregar o site final ao cliente, use demo: false no CONFIG. -->
   <aside class="demo-bar" id="demo-bar" aria-label="Aviso de site modelo">
     <p>
       <strong>Este é um site demonstrativo.</strong>
-      <span class="demo-bar__detalhe">O seu é feito do seu jeito, com o nome, o logo, as cores e os serviços da sua loja.</span>
+      <span class="demo-bar__detalhe">O seu é feito do seu jeito, com o nome, o logo, as cores e os serviços da sua empresa.</span>
     </p>
     <a class="demo-bar__cta" data-link="vendedor" href="#">Quero o meu: fale com <span data-campo="vendedorNome">a gente</span></a>
     <button class="demo-bar__close" type="button" aria-label="Fechar aviso">&times;</button>
   </aside>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
